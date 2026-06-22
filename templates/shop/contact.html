@@ -1,0 +1,45 @@
+{% extends "shop/base.html" %}
+{% block title %}Aloqa — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-4">Aloqa</h1>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card p-4">
+        <h6 class="mb-3">Biz bilan bog'laning</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-telephone me-2 text-primary"></i>+998 95 085 54 41<br><span class="text-secondary ms-4">Har kuni 09:00 - 21:00</span></li>
+          <li class="mb-2"><i class="bi bi-envelope me-2 text-primary"></i>info@Hi_uzbekistan<br><span class="text-secondary ms-4">24/7 onlayn</span></li>
+          <li class="mb-2"><i class="bi bi-telegram me-2 text-primary"></i>@Hi_uzbekistan</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-primary"></i>Toshkent, O'zbekiston</li>
+        </ul>
+        <div class="ratio ratio-16x9 mt-3 rounded-3 overflow-hidden bg-light d-flex align-items-center justify-content-center">
+          <i class="bi bi-map fs-1 text-secondary"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card p-4">
+        <h6 class="mb-3">Xabar yuborish</h6>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label small">Ism</label>
+            {{ form.name }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Telefon</label>
+            {{ form.phone }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Xabar</label>
+            {{ form.message }}
+          </div>
+          <button type="submit" class="btn btn-primary">Yuborish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

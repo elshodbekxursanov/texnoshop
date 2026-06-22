@@ -1,0 +1,50 @@
+{% extends "shop/base.html" %}
+{% block title %}Ro'yxatdan o'tish — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card p-4 mx-auto" style="max-width:480px;">
+    <h3 class="mb-4 text-center">Ro'yxatdan o'tish</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small">Ism</label>
+          {{ form.first_name }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Familiya</label>
+          {{ form.last_name }}
+        </div>
+        <div class="col-12">
+          <label class="form-label small">Login</label>
+          {{ form.username }}
+        </div>
+        <div class="col-12">
+          <label class="form-label small">Telefon</label>
+          {{ form.phone }}
+        </div>
+        <div class="col-12">
+          <label class="form-label small">Email</label>
+          {{ form.email }}
+        </div>
+        <div class="col-12">
+          <label class="form-label small">Parol</label>
+          {{ form.password1 }}
+        </div>
+        <div class="col-12">
+          <label class="form-label small">Parolni tasdiqlang</label>
+          {{ form.password2 }}
+        </div>
+      </div>
+      {% if form.errors %}
+        <div class="alert alert-danger mt-3 small">
+          {{ form.errors }}
+        </div>
+      {% endif %}
+      <button type="submit" class="btn btn-primary w-100 mt-3">Ro'yxatdan o'tish</button>
+    </form>
+    <p class="text-center small mt-3 mb-0">Akkountingiz bormi? <a href="{% url 'shop:login' %}">Kirish</a></p>
+  </div>
+</div>
+{% endblock %}

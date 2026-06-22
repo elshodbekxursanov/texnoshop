@@ -1,0 +1,38 @@
+{% extends "shop/base.html" %}
+{% block title %}Buyurtmalarim — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-3">
+      {% include "shop/_account_sidebar.html" with active="orders" %}
+    </div>
+    <div class="col-lg-9">
+      <h5 class="mb-3">Buyurtmalarim</h5>
+      {% for order in orders %}
+      <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between flex-wrap mb-2">
+          <div>
+            <strong>#{{ order.order_number }}</strong>
+            <span class="text-secondary small ms-2">{{ order.created_at|date:"d.m.Y, H:i" }}</span>
+          </div>
+          <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+        </div>
+        <div class="small text-secondary mb-2">
+          {% for item in order.items.all %}
+            {{ item.title }} x{{ item.quantity }}{% if not forloop.last %}, {% endif %}
+          {% endfor %}
+        </div>
+        <div class="fw-bold">{{ order.total_price|floatformat:0 }} so'm</div>
+      </div>
+      {% empty %}
+      <div class="text-center py-5">
+        <i class="bi bi-bag display-1 text-secondary"></i>
+        <p class="text-secondary mt-2">Hozircha buyurtmalar yo'q.</p>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary mt-2">Xarid qilish</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

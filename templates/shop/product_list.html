@@ -1,0 +1,94 @@
+{% extends "shop/base.html" %}
+{% block title %}Mahsulotlar — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+
+    <!-- FILTERS -->
+    <div class="col-lg-3">
+      <div class="card p-3">
+        <h6 class="mb-3"><i class="bi bi-funnel me-1"></i> Filterlar</h6>
+        <form method="get">
+          {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+
+          <label class="form-label small fw-semibold">Kategoriya</label>
+          <select name="category" class="form-select form-select-sm mb-3" onchange="this.form.submit()">
+            <option value="">Barchasi</option>
+            {% for cat in categories %}
+              <option value="{{ cat.slug }}" {% if cat.slug == selected_category %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label class="form-label small fw-semibold">Narx oralig'i</label>
+          <div class="d-flex gap-2 mb-3">
+            <input type="number" name="min_price" class="form-control form-control-sm" placeholder="Dan" value="{{ request.GET.min_price }}">
+            <input type="number" name="max_price" class="form-control form-control-sm" placeholder="Gacha" value="{{ request.GET.max_price }}">
+          </div>
+
+          <label class="form-label small fw-semibold">Reyting</label>
+          <select name="rating" class="form-select form-select-sm mb-3" onchange="this.form.submit()">
+            <option value="">Barchasi</option>
+            <option value="4" {% if request.GET.rating == "4" %}selected{% endif %}>4 ★ va undan yuqori</option>
+            <option value="3" {% if request.GET.rating == "3" %}selected{% endif %}>3 ★ va undan yuqori</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary btn-sm w-100">Qo'llash</button>
+          <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary btn-sm w-100 mt-2">Tozalash</a>
+        </form>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h2 class="section-title mb-0">
+          {% if query %}"{{ query }}" bo'yicha natijalar{% else %}Barcha mahsulotlar{% endif %}
+          <span class="text-secondary fs-6">({{ page_obj.paginator.count }} ta)</span>
+        </h2>
+        <form method="get" class="d-flex align-items-center gap-2">
+          {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+          {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+          <label class="small text-secondary mb-0">Saralash:</label>
+          <select name="sort" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
+            <option value="new" {% if sort == "new" %}selected{% endif %}>Yangi</option>
+            <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Narx: arzon &rarr; qimmat</option>
+            <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Narx: qimmat &rarr; arzon</option>
+            <option value="rating" {% if sort == "rating" %}selected{% endif %}>Reyting bo'yicha</option>
+          </select>
+        </form>
+      </div>
+
+      <div class="row g-3">
+        {% for product in page_obj %}
+          {% include "shop/_product_card.html" with product=product %}
+        {% empty %}
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-search fs-1 text-secondary"></i>
+            <p class="text-secondary mt-2">Hech narsa topilmadi.</p>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- PAGINATION -->
+      {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+          {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ page_obj.previous_page_number }}">&laquo;</a></li>
+          {% endif %}
+          {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+              <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ num }}">{{ num }}</a>
+            </li>
+          {% endfor %}
+          {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ page_obj.next_page_number }}">&raquo;</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

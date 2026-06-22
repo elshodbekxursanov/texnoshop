@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+{% block title %}Kirish — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card p-4 mx-auto" style="max-width:420px;">
+    <h3 class="mb-4 text-center">Tizimga kirish</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label small">Login yoki Email</label>
+        <input type="text" name="username" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small">Parol</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Kirish</button>
+    </form>
+    <p class="text-center small mt-3 mb-0">Akkountingiz yo'qmi? <a href="{% url 'shop:register' %}">Ro'yxatdan o'tish</a></p>
+  </div>
+</div>
+{% endblock %}

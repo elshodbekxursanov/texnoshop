@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+{% block title %}Buyurtma qabul qilindi — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card p-5 text-center mx-auto" style="max-width:520px;">
+    <div class="mx-auto mb-3" style="width:72px; height:72px; border-radius:50%; background:rgba(16,185,129,.1); display:flex; align-items:center; justify-content:center;">
+      <i class="bi bi-check-lg fs-1" style="color: var(--secondary);"></i>
+    </div>
+    <h3 class="mb-2">Buyurtmangiz qabul qilindi!</h3>
+    <p class="text-secondary mb-4">Buyurtmangiz tez orada ko'rib chiqiladi va siz bilan bog'lanamiz.</p>
+
+    <div class="text-start small bg-light rounded-3 p-3 mb-4">
+      <div class="d-flex justify-content-between mb-1"><span class="text-secondary">Buyurtma raqami</span><strong>#{{ order.order_number }}</strong></div>
+      <div class="d-flex justify-content-between mb-1"><span class="text-secondary">Sana</span><strong>{{ order.created_at|date:"d.m.Y, H:i" }}</strong></div>
+      <div class="d-flex justify-content-between mb-1"><span class="text-secondary">Summa</span><strong>{{ order.total_price|floatformat:0 }} so'm</strong></div>
+      <div class="d-flex justify-content-between"><span class="text-secondary">Holat</span><span class="status-badge status-pending">Kutilmoqda</span></div>
+    </div>
+
+    <a href="{% url 'shop:my_orders' %}" class="btn btn-primary">Buyurtmalarimga o'tish</a>
+  </div>
+</div>
+{% endblock %}

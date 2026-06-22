@@ -1,0 +1,93 @@
+{% extends "shop/base.html" %}
+{% block title %}Buyurtma rasmiylashtirish — TeчтщЫрщз{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-4">Buyurtma rasmiylashtirish</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card p-3 mb-3">
+          <h6 class="mb-3">Shaxsiy ma'lumotlar</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small">Ism familiya</label>
+              {{ form.full_name }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Telefon</label>
+              {{ form.phone }}
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-3 mb-3">
+          <h6 class="mb-3">Yetkazib berish manzili</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small">Viloyat</label>
+              {{ form.region }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Tuman</label>
+              {{ form.district }}
+            </div>
+            <div class="col-12">
+              <label class="form-label small">Manzil</label>
+              {{ form.address }}
+            </div>
+            <div class="col-12">
+              <label class="form-label small">Izoh</label>
+              {{ form.comment }}
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-3 mb-3">
+          <h6 class="mb-3">Yetkazib berish usuli</h6>
+          {% for radio in form.delivery_type %}
+            <div class="form-check">
+              {{ radio.tag }}
+              <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="card p-3">
+          <h6 class="mb-3">To'lov turi</h6>
+          {% for radio in form.payment_type %}
+            <div class="form-check">
+              {{ radio.tag }}
+              <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card p-3">
+          <h6 class="mb-3">Buyurtma tafsilotlari</h6>
+          {% for item in cart.items.all %}
+          <div class="d-flex justify-content-between small mb-2">
+            <span>{{ item.product.title }} x{{ item.quantity }}</span>
+            <span>{{ item.subtotal|floatformat:0 }} so'm</span>
+          </div>
+          {% endfor %}
+          <hr>
+          <label class="form-label small">Promo kod</label>
+          {{ form.promo_code }}
+
+          <hr>
+          <div class="d-flex justify-content-between fw-bold fs-5 mt-2">
+            <span>Jami</span>
+            <span>{{ cart.total_price|floatformat:0 }} so'm</span>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mt-3">Buyurtmani tasdiqlash</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

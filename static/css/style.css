@@ -1,0 +1,181 @@
+:root {
+  --primary: #2563EB;
+  --secondary: #10B981;
+  --bg: #F8FAFC;
+  --text: #1E293B;
+  --white: #FFFFFF;
+  --radius: 14px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+.btn-secondary-soft {
+  background-color: rgba(16, 185, 129, .1);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+}
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background-color: var(--white);
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.navbar-brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: var(--primary) !important;
+}
+.nav-link {
+  color: var(--text) !important;
+  font-weight: 500;
+}
+.nav-link.active, .nav-link:hover {
+  color: var(--primary) !important;
+}
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  font-size: .65rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hero h1 { font-size: 2.6rem; }
+.badge-new {
+  background-color: rgba(37,99,235,.1);
+  color: var(--primary);
+  font-weight: 500;
+  border-radius: 50px;
+  padding: 6px 14px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.product-img-wrap {
+  background-color: #F1F5F9;
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  overflow: hidden;
+}
+.product-img-wrap img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.price {
+  color: var(--primary);
+  font-weight: 700;
+}
+.old-price {
+  text-decoration: line-through;
+  color: #94A3B8;
+  font-size: .85rem;
+}
+.discount-badge {
+  background-color: var(--secondary);
+  color: var(--white);
+  font-size: .75rem;
+  border-radius: 50px;
+  padding: 2px 10px;
+}
+.rating-stars { color: #F59E0B; font-size: .85rem; }
+
+/* ---------- Category icons ---------- */
+.category-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: rgba(37,99,235,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin: 0 auto;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--text);
+  color: #CBD5E1;
+}
+footer a { color: #CBD5E1; }
+footer a:hover { color: var(--white); }
+footer h6 { color: var(--white); }
+
+/* ---------- Forms ---------- */
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 .2rem rgba(37,99,235,.15);
+}
+
+/* ---------- Status badges ---------- */
+.status-pending { background-color: #FEF3C7; color: #92400E; }
+.status-confirmed { background-color: #DBEAFE; color: #1E40AF; }
+.status-preparing { background-color: #E0E7FF; color: #3730A3; }
+.status-delivering { background-color: #CFFAFE; color: #155E75; }
+.status-delivered { background-color: #D1FAE5; color: #065F46; }
+.status-cancelled { background-color: #FEE2E2; color: #991B1B; }
+.status-badge {
+  font-size: .75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+/* ---------- Misc ---------- */
+.section-title {
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #E2E8F0;
+  background-color: var(--white);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

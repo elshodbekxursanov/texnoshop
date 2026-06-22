@@ -1,0 +1,100 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}TechShop — Bosh sahifa{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- HERO -->
+  <section class="hero p-4 p-lg-5 mb-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="badge-new"><i class="bi bi-stars me-1"></i>Yangi mahsulot</span>
+        <h1 class="mt-3 mb-3">Eng yaxshi texnologiyalar <br>siz uchun!</h1>
+        <p class="text-secondary mb-4">Sifatli mahsulotlar, qulay narxlar va yetkazib berish xizmati bilan tanishing.</p>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary btn-lg px-4">
+          Xarid qilish <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="col-lg-6 text-center mt-4 mt-lg-0">
+        <i class="bi bi-phone display-1" style="font-size: 12rem; color: var(--primary); opacity:.85;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="section-title mb-0">Kategoriyalar</h2>
+      <a href="{% url 'shop:product_list' %}" class="text-decoration-none">Barchasini ko'rish &rarr;</a>
+    </div>
+    <div class="row g-3 text-center">
+      {% for cat in categories %}
+      <div class="col-6 col-md-2">
+        <a href="{{ cat.get_absolute_url }}" class="text-decoration-none text-dark">
+          <div class="category-icon mb-2">
+            <i class="bi {{ cat.icon|default:'bi-box-seam' }}"></i>
+          </div>
+          <div class="small fw-medium">{{ cat.name }}</div>
+          <div class="small text-secondary">{{ cat.products.count }} mahsulot</div>
+        </a>
+      </div>
+      {% empty %}
+      <p class="text-secondary">Hozircha kategoriyalar yo'q.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="section-title mb-0">Mashhur mahsulotlar</h2>
+      <a href="{% url 'shop:product_list' %}" class="text-decoration-none">Barchasini ko'rish &rarr;</a>
+    </div>
+    <div class="row g-3">
+      {% for product in featured_products %}
+        {% include "shop/_product_card.html" with product=product %}
+      {% empty %}
+      <p class="text-secondary">Hozircha mashhur mahsulotlar yo'q.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="mb-5">
+    <h2 class="section-title mb-4">Nega bizni tanlashadi?</h2>
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3">
+        <i class="bi bi-truck fs-1" style="color: var(--primary);"></i>
+        <h6 class="mt-2 mb-1">Tez yetkazib berish</h6>
+        <p class="small text-secondary">1-2 kun ichida</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-shield-check fs-1" style="color: var(--primary);"></i>
+        <h6 class="mt-2 mb-1">Sifat kafolati</h6>
+        <p class="small text-secondary">100% original</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-tags fs-1" style="color: var(--primary);"></i>
+        <h6 class="mt-2 mb-1">Qulay narxlar</h6>
+        <p class="small text-secondary">Doim chegirmalar</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-headset fs-1" style="color: var(--primary);"></i>
+        <h6 class="mt-2 mb-1">24/7 qo'llab-quvvatlash</h6>
+        <p class="small text-secondary">Doim siz bilan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="bg-primary text-white rounded-4 p-4 p-lg-5 text-center">
+    <h3 class="text-white mb-2">Yangi mahsulotlar va chegirmalardan xabardor bo'ling!</h3>
+    <form class="d-flex justify-content-center gap-2 mt-4 flex-column flex-sm-row" style="max-width:480px; margin:0 auto;">
+      <input type="email" class="form-control" placeholder="Email manzilingiz">
+      <button class="btn btn-light text-primary fw-semibold" type="submit">Obuna bo'lish</button>
+    </form>
+  </section>
+
+</div>
+{% endblock %}

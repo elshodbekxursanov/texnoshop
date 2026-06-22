@@ -1,0 +1,43 @@
+{% extends "shop/base.html" %}
+{% block title %}Profil — TechShop{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-3">
+      {% include "shop/_account_sidebar.html" with active="profile" %}
+    </div>
+    <div class="col-lg-9">
+      <div class="card p-4">
+        <h5 class="mb-4">Profil ma'lumotlari</h5>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small">Ism</label>
+              {{ form.first_name }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Familiya</label>
+              {{ form.last_name }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Telefon</label>
+              {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Email</label>
+              {{ form.email }}
+            </div>
+            <div class="col-12">
+              <label class="form-label small">Manzil</label>
+              {{ form.address }}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary mt-3">Saqlash</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
